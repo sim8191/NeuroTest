@@ -1,11 +1,40 @@
 import pygame
 import config
 import vision
+import menu
 
 from simulation import Simulation
 
 
 def main():
+
+    # 시작 메뉴
+    while True:
+
+        selection = menu.start_menu()
+
+        if selection is None:
+            return
+
+        save_name, load = selection
+
+        try:
+
+            simulation = Simulation(
+                save_name,
+                load=load
+            )
+
+            break
+
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            TypeError
+        ) as error:
+
+            print(f"[ERROR] {error}")
 
     pygame.init()
 
@@ -19,9 +48,6 @@ def main():
 
     font = pygame.font.SysFont(None, 26)
     score_font = pygame.font.SysFont(None, 18)
-
-    # 시뮬레이션 생성
-    simulation = Simulation()
 
     # 배속 설정
     speed_index = config.DEFAULT_SPEED_INDEX
@@ -70,6 +96,17 @@ def main():
                 # 일시 정지
                 elif event.key == pygame.K_SPACE:
                     paused = not paused
+
+                # 수동 저장
+                elif event.key == pygame.K_s:
+
+                    try:
+
+                        simulation.save()
+
+                    except OSError as error:
+
+                        print(f"[SAVE ERROR] {error}")
 
         if not running:
             break
@@ -125,6 +162,9 @@ def main():
         # ==============================
 
         status_lines = [
+            f"Simulation: {simulation.save_name}",
+
+            f"Generation: {simulation.evolution.generation}",
 
             f"Generation: {simulation.evolution.generation}",
 
@@ -164,7 +204,18 @@ def main():
 
         pygame.display.flip()
 
-    pygame.quit()
+    # 프로그램 종료 전 저장
+    try:
+
+        simulation.save()
+
+    except OSError as error:
+
+        print(f"[SAVE ERROR] {error}")
+
+    finally:
+
+        pygame.quit()
 
 
 if __name__ == "__main__":

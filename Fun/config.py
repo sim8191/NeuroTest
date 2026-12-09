@@ -63,3 +63,16 @@ SURVIVAL_REWARD = 0.5
 
 SIMULATION_SPEEDS = [1, 2, 5, 10, 50]
 DEFAULT_SPEED_INDEX = 0
+
+# ==============================
+# 저장 시스템 설정
+# ==============================
+
+SAVE_DIRECTORY = "saves"
+
+SAVE_VERSION = 1
+BRAIN_VERSION = 1
+
+AUTO_SAVE = True
+
+DEFAULT_SAVE_NAME = "experiment_001"
