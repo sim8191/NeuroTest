@@ -1,0 +1,19 @@
+{
+    "window_width": 1280,
+    "window_height": 720,
+    "fullscreen": false,
+    "render_fps": 60,
+    "ui_scale": 1.0,
+    "show_vision": true,
+    "show_score": true,
+    "show_energy": true,
+    "show_trail": false,
+    "show_statistics": true,
+    "default_speed": 1,
+    "headless_mode": false,
+    "auto_save": true,
+    "auto_save_interval": 1,
+    "backup_count": 3,
+    "save_directory": "saves",
+    "language": "ko"
+}

@@ -26,6 +26,11 @@ py --version
 
 python -m venv .venv
 
+py -3.11 -m venv .venv
+이위에 2개중 한게 하고 
+.\.venv\Scripts\python.exe -m pip install pygame numpy
+이거 라이브러리 설치
+
 
 ==================================================
 3. 가상환경 활성화
