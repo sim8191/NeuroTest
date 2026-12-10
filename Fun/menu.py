@@ -188,13 +188,6 @@ class MainMenu:
 
         self.create_button(
             button_frame,
-            "개체군 경쟁 (개발 예정)",
-            None,
-            enabled=False
-        )
-
-        self.create_button(
-            button_frame,
             "환경 설정",
             lambda: settings_ui.open_settings(self.root)
         )

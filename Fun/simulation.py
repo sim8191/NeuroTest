@@ -52,21 +52,24 @@ class Simulation:
 
         self.generation_timer += dt
 
-        # 생명체 업데이트
         for creature in self.creatures:
-
             creature.update(dt, self.foods)
 
         self.process_deaths()
 
-        # 세대 교체 검사
-        if (
-            len(self.creatures) == 0
-            or self.generation_timer >= config.GENERATION_TIME
-        ):
+        # 모든 개체가 사망하면 즉시 세대 교체
+        if len(self.creatures) == 0:
 
             self.next_generation()
             return
+
+        # 제한시간이 설정된 경우에만 시간 검사
+        if config.GENERATION_TIME is not None:
+
+            if self.generation_timer >= config.GENERATION_TIME:
+
+                self.next_generation()
+                return
 
         self.spawn_food(dt)
 

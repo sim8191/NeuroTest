@@ -7,6 +7,7 @@ from pathlib import Path
 from datetime import datetime
 
 from brain import Brain
+from environment import Environment
 
 
 # 저장 폴더 경로
@@ -191,57 +192,72 @@ def save_simulation(
 # ==============================
 # 시뮬레이션 불러오기
 # ==============================
-
-def load_simulation(save_name):
+def read_checkpoint(save_name):
 
     path = get_save_path(save_name)
 
     if not path.exists():
         raise FileNotFoundError(path)
 
-    with open(
-        path,
-        "r",
-        encoding="utf-8"
-    ) as file:
-
+    with open(path, "r", encoding="utf-8") as file:
         data = json.load(file)
 
-    # 저장 버전 확인
     if data["save_version"] != config.SAVE_VERSION:
+        raise ValueError("Incompatible save version")
 
-        raise ValueError(
-            "Incompatible save version"
-        )
-
-    # 신경망 버전 확인
     if data["brain_version"] != config.BRAIN_VERSION:
+        raise ValueError("Incompatible brain version")
 
-        raise ValueError(
-            "Incompatible brain version"
-        )
+    return data
 
-    # 학습 환경 확인
-    if data["environment"] != get_environment():
 
-        raise ValueError(
-            "Simulation environment has changed"
-        )
+def load_environment(save_name):
 
-    # 두뇌 복원
+    data = read_checkpoint(save_name)
+
+    environment_data = data["environment"]
+
+    if not isinstance(environment_data, dict):
+        raise ValueError("Invalid environment data")
+
+    if set(environment_data) != set(
+        Environment().get_defaults()
+    ):
+        raise ValueError("Incompatible environment settings")
+
+    return Environment(environment_data)
+
+def load_simulation(save_name):
+
+    data = read_checkpoint(save_name)
+
+    environment_data = data["environment"]
+
+    if not isinstance(environment_data, dict):
+        raise ValueError("Invalid environment data")
+
+    if set(environment_data) != set(
+        Environment().get_defaults()
+    ):
+        raise ValueError("Incompatible environment settings")
+
+    # 저장된 환경 설정 복원 준비
+    environment = Environment(environment_data)
+
+    # 저장된 신경망 복원
     brains = [
         deserialize_brain(brain_data)
         for brain_data in data["population"]
     ]
 
-    if len(brains) != config.CREATURE_COUNT:
+    # 저장된 환경 기준으로 개체 수 검사
+    if len(brains) != environment.get("CREATURE_COUNT"):
+        raise ValueError("Invalid population size")
 
-        raise ValueError(
-            "Invalid population size"
-        )
+    # 검증 완료 후 환경 적용
+    environment.apply()
 
     return data, brains
-
 
 # ==============================
 # 저장 데이터 존재 여부

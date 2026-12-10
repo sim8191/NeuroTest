@@ -1,5 +1,11 @@
-import pygame
+import sys
+import ctypes
 
+# Windows DPI 인식 설정
+if sys.platform == "win32":
+    ctypes.windll.shcore.SetProcessDpiAwareness(2)
+
+import pygame
 import config
 import vision
 import menu
@@ -135,7 +141,7 @@ def render_map(screen, map_surface):
 
     else:
 
-        scaled_surface = pygame.transform.scale(
+        scaled_surface = pygame.transform.smoothscale(
             map_surface,
             (scaled_width, scaled_height)
         )
@@ -171,6 +177,15 @@ def draw_statistics(
         ),
         default=0
     )
+
+    # 세대 제한시간 표시
+    if config.GENERATION_TIME is None:
+
+        generation_limit = "Unlimited"
+
+    else:
+
+        generation_limit = f"{config.GENERATION_TIME}s"
 
     status_lines = [
 

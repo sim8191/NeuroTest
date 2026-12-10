@@ -223,8 +223,11 @@ class Creature:
             2
         )
 
-        self.draw_energy(screen)
-        self.draw_score(screen, score_font)
+        if config.SHOW_ENERGY:
+            self.draw_energy(screen)
+
+        if config.SHOW_SCORE:
+            self.draw_score(screen, score_font)
 
     # ==============================
     # 에너지 바 출력

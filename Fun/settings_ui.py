@@ -1,6 +1,6 @@
 import tkinter as tk
 
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox
 
 from app_settings import AppSettings
 
@@ -213,24 +213,12 @@ class SettingsUI:
             notebook, "실행"
         )
 
-        save_tab = self.create_tab(
-            notebook, "저장"
-        )
-
-        other_tab = self.create_tab(
-            notebook, "기타"
-        )
-
         # 탭별 설정 구성
         self.create_display_settings(display_tab)
 
         self.create_visual_settings(visual_tab)
 
         self.create_execution_settings(execution_tab)
-
-        self.create_save_settings(save_tab)
-
-        self.create_other_settings(other_tab)
 
 
     # ==============================
@@ -510,12 +498,6 @@ class SettingsUI:
 
         self.create_checkbox(
             parent,
-            "이동 궤적 표시",
-            "show_trail"
-        )
-
-        self.create_checkbox(
-            parent,
             "시뮬레이션 통계 표시",
             "show_statistics"
         )
@@ -540,131 +522,6 @@ class SettingsUI:
             "default_speed",
             (1, 2, 5, 10, 50)
         )
-
-        self.create_checkbox(
-            parent,
-            "화면 없는 고속 학습 모드",
-            "headless_mode"
-        )
-
-        self.create_description(
-            parent,
-            "고속 학습 모드는 화면을 그리지 않고 "
-            "시뮬레이션 연산만 진행하는 기능입니다."
-        )
-
-
-    # ==============================
-    # 저장 설정
-    # ==============================
-
-    def create_save_settings(self, parent):
-
-        self.create_checkbox(
-            parent,
-            "자동 저장 활성화",
-            "auto_save"
-        )
-
-        self.create_entry(
-            parent,
-            "자동 저장 주기 (세대)",
-            "auto_save_interval"
-        )
-
-        self.create_entry(
-            parent,
-            "백업 파일 보존 개수",
-            "backup_count"
-        )
-
-        tk.Label(
-            parent,
-            text="시뮬레이션 저장 경로",
-            font=(FONT, 11),
-            bg=PANEL_COLOR,
-            fg=TEXT_COLOR
-        ).pack(
-            anchor="w",
-            pady=(15, 5)
-        )
-
-        path_frame = tk.Frame(
-            parent,
-            bg=PANEL_COLOR
-        )
-
-        path_frame.pack(fill="x")
-
-        tk.Entry(
-            path_frame,
-            textvariable=self.variables["save_directory"],
-            font=(FONT, 10),
-            bg=BACKGROUND_COLOR,
-            fg=TEXT_COLOR,
-            insertbackground=TEXT_COLOR,
-            relief="flat"
-        ).pack(
-            side="left",
-            fill="x",
-            expand=True,
-            ipady=8
-        )
-
-        self.create_button(
-            path_frame,
-            "찾아보기",
-            self.select_directory
-        ).pack(
-            side="right",
-            padx=(8, 0)
-        )
-
-        self.create_description(
-            parent,
-            "저장 경로를 변경해도 기존 학습 데이터가 "
-            "자동으로 이동하지는 않습니다."
-        )
-
-
-    # ==============================
-    # 기타 설정
-    # ==============================
-
-    def create_other_settings(self, parent):
-
-        self.create_combobox(
-            parent,
-            "프로그램 언어",
-            "language",
-            ("ko", "en")
-        )
-
-        self.create_description(
-            parent,
-            "ko : 한국어\n"
-            "en : English\n\n"
-            "다국어 지원은 추후 연결할 예정입니다."
-        )
-
-
-    # ==============================
-    # 저장 폴더 선택
-    # ==============================
-
-    def select_directory(self):
-
-        directory = filedialog.askdirectory(
-            parent=self.window,
-            title="시뮬레이션 저장 폴더 선택"
-        )
-
-        if directory:
-
-            self.variables["save_directory"].set(
-                directory
-            )
-
 
     # ==============================
     # 하단 버튼 영역
