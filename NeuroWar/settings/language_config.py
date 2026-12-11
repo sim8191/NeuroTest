@@ -1,0 +1,2 @@
+SUPPORTED_LANGUAGES = ("en", "ko")
+DEFAULT_LANGUAGE = "en"

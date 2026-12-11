@@ -1,0 +1,10 @@
+# Combined population for both training teams
+POPULATION_SIZE_OPTIONS = [20, 40, 60, 80, 100, "Custom"]
+POPULATION_SIZE = 20
+MIN_POPULATION_SIZE = 10
+MAX_POPULATION_SIZE = 1000
+TRAINING_TEAM_COUNT = 2
+
+# Mutation settings
+MUTATION_RATE = 0.1
+MUTATION_STRENGTH = 0.2
