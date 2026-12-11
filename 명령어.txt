@@ -27,10 +27,7 @@ py --version
 python -m venv .venv
 
 py -3.11 -m venv .venv
-이위에 2개중 한게 하고 
-.\.venv\Scripts\python.exe -m pip install pygame numpy
-이거 라이브러리 설치
-
+이위에 2개중 한게
 
 ==================================================
 3. 가상환경 활성화
@@ -58,6 +55,19 @@ python -m pip install pygame numpy
 # pygame : 시뮬레이션 및 그래픽 출력
 # numpy  : 인공신경망 및 행렬 연산
 
+.\.venv\Scripts\python.exe -m pip install pygame numpy
+(.\.venv\Scripts\python.exe -m pip install numpy pygame)
+위의 천줄하고 같은 라이브러리 설치임
+
+pip 업데이트
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+이거는 지금 NeuroWar에서 설치하는 거임
+.\.venv\Scripts\python.exe -m pip install numpy pygame psutil
+psutil : CPU, RAM 사용량 확인
+
+버전확인(설치 확인)
+.\.venv\Scripts\python.exe -m pip list
 
 ==================================================
 6. 프로젝트 파일 생성
